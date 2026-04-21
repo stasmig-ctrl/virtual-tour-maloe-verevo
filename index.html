@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Виртуальный тур — Дом в Малом Верево</title>
+  <meta name="description" content="Виртуальный тур по дому в Малом Верево, Ленинградская область. Одноэтажный дом 94 м²">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-label="Логотип дома">
+          <path d="M16 3L2 15h4v14h8v-9h4v9h8V15h4L16 3z" fill="currentColor" opacity="0.9"/>
+          <path d="M16 3L2 15h4v14h8v-9h4v9h8V15h4L16 3z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        </svg>
+        <span class="logo-text">Малое Верево</span>
+      </div>
+      <nav class="nav" id="nav">
+        <a href="#tour" class="nav-link active" data-section="tour">Тур</a>
+        <a href="#gallery" class="nav-link" data-section="gallery">Галерея</a>
+        <a href="#plan" class="nav-link" data-section="plan">Планировка</a>
+        <a href="#contacts" class="nav-link" data-section="contacts">Контакты</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#tour" class="mobile-nav-link" data-section="tour">Тур</a>
+    <a href="#gallery" class="mobile-nav-link" data-section="gallery">Галерея</a>
+    <a href="#plan" class="mobile-nav-link" data-section="plan">Планировка</a>
+    <a href="#contacts" class="mobile-nav-link" data-section="contacts">Контакты</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="./assets/photos/photo-10.jpg" alt="Дом в Малом Верево" loading="eager">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Дом в Малом Верево</h1>
+      <p class="hero-subtitle">Одноэтажный дом 94 м² с участком<br>Ленинградская область, Гатчинский район</p>
+      <a href="#tour" class="hero-btn">Начать виртуальный тур</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-value">94</span><span class="stat-label">м² площадь</span></div>
+      <div class="stat"><span class="stat-value">3</span><span class="stat-label">комнаты</span></div>
+      <div class="stat"><span class="stat-value">1</span><span class="stat-label">этаж</span></div>
+      <div class="stat"><span class="stat-value">12</span><span class="stat-label">м² терраса</span></div>
+    </div>
+  </section>
+
+  <!-- Virtual Tour Section -->
+  <section class="section" id="tour">
+    <div class="section-header">
+      <h2 class="section-title">Виртуальный тур</h2>
+      <p class="section-desc">Перемещайтесь между комнатами, нажимая на хотспоты. Зажмите и тяните для обзора</p>
+    </div>
+    
+    <div class="tour-container">
+      <div class="tour-viewer" id="panorama"></div>
+      
+      <!-- Room Navigation Sidebar -->
+      <div class="tour-nav" id="tourNav">
+        <div class="tour-nav-title">Комнаты</div>
+        <div class="room-list" id="roomList">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+      
+      <!-- Current Room Label -->
+      <div class="room-label" id="roomLabel">Фасад дома</div>
+      
+      <!-- Tour Controls -->
+      <div class="tour-controls">
+        <button class="ctrl-btn" id="btnPrev" title="Предыдущая">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="ctrl-btn" id="btnAutorotate" title="Автоповорот">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </button>
+        <button class="ctrl-btn" id="btnFullscreen" title="Полный экран">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+        </button>
+        <button class="ctrl-btn" id="btnNext" title="Следующая">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+      
+      <!-- Mobile Room Toggle -->
+      <button class="room-toggle" id="roomToggle">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Комнаты
+      </button>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="section section-alt" id="gallery">
+    <div class="section-header">
+      <h2 class="section-title">Фотогалерея</h2>
+      <p class="section-desc">Профессиональные фотографии дома и участка</p>
+    </div>
+    
+    <div class="gallery-filters" id="galleryFilters">
+      <button class="filter-btn active" data-filter="all">Все</button>
+      <button class="filter-btn" data-filter="interior">Интерьер</button>
+      <button class="filter-btn" data-filter="exterior">Экстерьер</button>
+      <button class="filter-btn" data-filter="yard">Участок</button>
+      <button class="filter-btn" data-filter="details">Детали</button>
+    </div>
+    
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Filled by JS -->
+    </div>
+    
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close" id="lightboxClose">&times;</button>
+      <button class="lightbox-prev" id="lightboxPrev">&#10094;</button>
+      <button class="lightbox-next" id="lightboxNext">&#10095;</button>
+      <img class="lightbox-img" id="lightboxImg" alt="">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </section>
+
+  <!-- Floor Plan Section -->
+  <section class="section" id="plan">
+    <div class="section-header">
+      <h2 class="section-title">Планировка</h2>
+      <p class="section-desc">Одноэтажный дом 6.5 × 10.5 м, общая площадь 94 м²</p>
+    </div>
+    
+    <div class="plan-container">
+      <div class="plan-image">
+        <img src="./assets/floor-plan.png" alt="План дома — 1 этаж" id="floorPlanImg">
+      </div>
+      <div class="plan-rooms">
+        <div class="plan-room" data-room="living">
+          <div class="plan-room-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 12h20M6 6v12M18 6v12"/></svg>
+          </div>
+          <div class="plan-room-info">
+            <span class="plan-room-name">Кухня-гостиная</span>
+            <span class="plan-room-area">24.4 м²</span>
+          </div>
+        </div>
+        <div class="plan-room" data-room="bedroom1">
+          <div class="plan-room-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12h20M2 20V8a2 2 0 012-2h16a2 2 0 012 2v12"/><path d="M2 12v-2a2 2 0 012-2h4v4"/><path d="M22 12v-2a2 2 0 00-2-2h-4v4"/></svg>
+          </div>
+          <div class="plan-room-info">
+            <span class="plan-room-name">Спальня 1</span>
+            <span class="plan-room-area">11.4 м²</span>
+          </div>
+        </div>
+        <div class="plan-room" data-room="bedroom2">
+          <div class="plan-room-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12h20M2 20V8a2 2 0 012-2h16a2 2 0 012 2v12"/><path d="M2 12v-2a2 2 0 012-2h4v4"/><path d="M22 12v-2a2 2 0 00-2-2h-4v4"/></svg>
+          </div>
+          <div class="plan-room-info">
+            <span class="plan-room-name">Спальня 2</span>
+            <span class="plan-room-area">11.4 м²</span>
+          </div>
+        </div>
+        <div class="plan-room" data-room="bathroom">
+          <div class="plan-room-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16a1 1 0 011 1v3a4 4 0 01-4 4H7a4 4 0 01-4-4v-3a1 1 0 011-1z"/><path d="M6 12V5a2 2 0 012-2h1"/></svg>
+          </div>
+          <div class="plan-room-info">
+            <span class="plan-room-name">Санузел</span>
+            <span class="plan-room-area">4.4 м²</span>
+          </div>
+        </div>
+        <div class="plan-room" data-room="entrance">
+          <div class="plan-room-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+          </div>
+          <div class="plan-room-info">
+            <span class="plan-room-name">Тамбур</span>
+            <span class="plan-room-area">4.4 м²</span>
+          </div>
+        </div>
+        <div class="plan-room" data-room="terrace">
+          <div class="plan-room-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M3 7v14M21 7v14M6 7V3M12 7V3M18 7V3M3 7h18"/></svg>
+          </div>
+          <div class="plan-room-info">
+            <span class="plan-room-name">Терраса</span>
+            <span class="plan-room-area">12.0 м²</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts Section -->
+  <section class="section section-dark" id="contacts">
+    <div class="section-header">
+      <h2 class="section-title">Контакты</h2>
+      <p class="section-desc">Свяжитесь для записи на просмотр</p>
+    </div>
+    
+    <div class="contacts-grid">
+      <div class="contact-card">
+        <div class="contact-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="contact-label">Имя</div>
+        <div class="contact-value">Станислав</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <div class="contact-label">Телефон</div>
+        <a href="tel:+79217893533" class="contact-value contact-link">+7 (921) 789-35-33</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="contact-label">Адрес</div>
+        <div class="contact-value">Малое Верево<br>Гатчинский р-н, Лен. обл.</div>
+      </div>
+    </div>
+    
+    <div class="cta-block">
+      <a href="tel:+79217893533" class="cta-btn" target="_blank" rel="noopener noreferrer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Позвонить
+      </a>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Фото: Дмитрий Климов, апрель 2026</p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
